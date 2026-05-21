@@ -26,10 +26,12 @@ import { colors } from "../styles/colors";
 
 type LandingScreenProps = {
   onBack: () => void;
+  onSearch?: (keyword: string) => void;
 };
 
 export default function LandingScreen({
   onBack,
+  onSearch,
 }: LandingScreenProps) {
   return (
     <SafeAreaView style={styles.safe}>
@@ -45,15 +47,19 @@ export default function LandingScreen({
             <ArrowLeft size={28} color={colors.white} />
           </TouchableOpacity>
 
-          <View style={styles.searchBox}>
+          <TouchableOpacity 
+            style={styles.searchBox}
+            onPress={() => onSearch && onSearch("")}
+          >
             <Search size={22} color={colors.orange} />
 
             <TextInput
               placeholder="Tìm kiếm món ăn"
               placeholderTextColor={colors.placeholder}
               style={styles.searchInput}
+              editable={false}
             />
-          </View>
+          </TouchableOpacity>
 
           <User size={30} color={colors.white} />
         </View>
